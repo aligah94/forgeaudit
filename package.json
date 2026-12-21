@@ -1,0 +1,61 @@
+{
+  "name": "forgeaudit",
+  "version": "0.1.0",
+  "description": "Zero-egress Atlassian Forge app for automated Jira Change Management Segregation-of-Duties (SoD) auditing and tamper-evident SHA-256 evidence bundles.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "forgeaudit": "./bin/forgeaudit.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./manifest-guard": "./src/manifest-guard.mjs",
+    "./sod-engine": "./src/sod-engine.mjs",
+    "./scanner": "./src/scanner.mjs",
+    "./exporter": "./src/exporter.mjs",
+    "./forge-handlers": "./src/forge-handlers.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check:manifest": "node bin/forgeaudit.mjs check-manifest --manifest manifest.yml",
+    "scan:sample": "node bin/forgeaudit.mjs scan --input fixtures/jira-change-sample.json --output sample-output --project FIN,PAY --from 2026-01-01 --to 2026-03-31 --chunk-size 4 --generated-at 2026-04-01T00:00:00.000Z",
+    "verify:sample": "node bin/forgeaudit.mjs verify --bundle sample-output",
+    "verify:all": "npm run check:manifest && npm test && npm run scan:sample && npm run verify:sample",
+    "forge:lint": "forge lint",
+    "forge:deploy": "forge deploy"
+  },
+  "peerDependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/events": "^2.0.0",
+    "@forge/resolver": "^1.6.0",
+    "@forge/storage": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@forge/api": {
+      "optional": true
+    },
+    "@forge/events": {
+      "optional": true
+    },
+    "@forge/resolver": {
+      "optional": true
+    },
+    "@forge/storage": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "atlassian-forge",
+    "jira",
+    "soc2",
+    "iso27001",
+    "sox",
+    "segregation-of-duties",
+    "audit-evidence",
+    "zero-egress"
+  ],
+  "license": "UNLICENSED"
+}

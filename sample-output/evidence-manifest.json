@@ -1,0 +1,46 @@
+{
+  "bundleId": "forgeaudit-scan-fin-pay-2026-01-01-2026-03-31",
+  "bundleRootHash": "d869ebd240ddd583e6e2c19d2729317be8a2aa34a0643c8cf1c4ae318714ac88",
+  "files": [
+    {
+      "bytes": 22139,
+      "path": "audit-report.html",
+      "sha256": "5e9e2992706f40df5d1be265087969f0589ce6754623251e6d11d12c56a93d59"
+    },
+    {
+      "bytes": 30891,
+      "path": "audit-report.json",
+      "sha256": "ac85431e6319c1605aa40b0724aad731c8c6fe03ba66ddc2a8e3510fa8cc00aa"
+    },
+    {
+      "bytes": 7238,
+      "path": "audit-report.md",
+      "sha256": "76a6e26d0973788f9d3bb98301662b36a8cf38ec24fe167d3f1be843ca4c6ce3"
+    },
+    {
+      "bytes": 4796,
+      "path": "sod-findings.csv",
+      "sha256": "b731eb139bc33139a1342a900bb04b60d0349b0fc88bce7193d958a13abb0a9f"
+    }
+  ],
+  "generatedAt": "2026-04-01T00:00:00.000Z",
+  "generator": "ForgeAudit",
+  "generatorVersion": "0.1.0",
+  "hashAlgorithm": "SHA-256",
+  "manifestContentHash": "9d1bfe5dfb322a4ed1e38f18bb06bfc24a9edea43aa0022a96f9ed0bca13b1b4",
+  "scanScope": {
+    "deployedChangesCount": 12,
+    "fromDate": "2026-01-01",
+    "jql": "project in (FIN, PAY) AND updated >= \"2026-01-01\" AND updated <= \"2026-03-31\" ORDER BY key ASC",
+    "nonCompliantCount": 9,
+    "projectKeys": [
+      "FIN",
+      "PAY"
+    ],
+    "scanId": "scan-fin-pay-2026-01-01-2026-03-31",
+    "toDate": "2026-03-31",
+    "totalIssuesScanned": 14,
+    "totalViolations": 11
+  },
+  "schemaVersion": "1.0.0"
+}

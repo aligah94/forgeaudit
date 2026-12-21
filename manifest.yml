@@ -1,0 +1,42 @@
+# ForgeAudit — Native Atlassian Forge Manifest
+# Architectural Guarantee: "Runs on Atlassian" eligible.
+# - Strictly read-only Jira scopes + Forge-hosted app storage.
+# - ZERO external egress (no permissions.external.* entries).
+# - All compute, queuing, and storage execute strictly inside Atlassian's cloud boundary.
+
+modules:
+  jira:adminPage:
+    - key: forgeaudit-admin-console
+      title: ForgeAudit SoD Evidence
+      resolver:
+        function: audit-ui-resolver
+      render: native
+      resource: admin-console-ui
+
+  consumer:
+    - key: forgeaudit-scan-consumer
+      queue: forgeaudit-scan-queue
+      resolver:
+        function: scan-chunk-worker
+        method: handleScanChunk
+
+  function:
+    - key: audit-ui-resolver
+      handler: src/forge-handlers.uiHandler
+    - key: scan-chunk-worker
+      handler: src/forge-handlers.scanChunkHandler
+
+resources:
+  - key: admin-console-ui
+    path: src/ui/index.mjs
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

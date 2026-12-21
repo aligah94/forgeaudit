@@ -1,0 +1,985 @@
+{
+  "bundleMetadata": {
+    "bundleId": "forgeaudit-scan-fin-pay-2026-01-01-2026-03-31",
+    "generatedAt": "2026-04-01T00:00:00.000Z",
+    "generator": "ForgeAudit",
+    "generatorVersion": "0.1.0",
+    "schemaVersion": "1.0.0"
+  },
+  "engineVersion": "0.1.0",
+  "findings": [
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1002-ben",
+          "approvedAt": "2026-01-11T14:20:00.000Z",
+          "attributionValid": true,
+          "displayName": "Ben Patel",
+          "evidenceRef": "approval:apr-101:0",
+          "source": "fields.approvals"
+        },
+        "author": {
+          "accountId": "5d1001-alice",
+          "attributionValid": true,
+          "displayName": "Alice Chen",
+          "evidenceRef": "FIN-101:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1003-clara",
+          "attributionValid": true,
+          "deployedAt": "2026-01-12T16:00:00.000Z",
+          "displayName": "Clara Morales",
+          "environment": "production",
+          "evidenceRef": "deployment:dep-101-prod",
+          "source": "issue.deployments"
+        }
+      },
+      "complianceStatus": "COMPLIANT",
+      "createdAt": "2026-01-10T08:00:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "FIN-101:fields.assignee",
+        "approval:apr-101:0",
+        "deployment:dep-101-prod"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "NONE",
+      "isDeployed": true,
+      "issueKey": "FIN-101",
+      "issueType": "Standard Change",
+      "projectKey": "FIN",
+      "summary": "Upgrade ledger rounding precision, \"ISO-4217\" FX tables",
+      "threeWaySeparationProven": true,
+      "updatedAt": "2026-01-12T16:30:00.000Z",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1002-ben",
+          "approvedAt": "2026-01-19T10:15:00.000Z",
+          "attributionValid": true,
+          "displayName": "Ben Patel",
+          "evidenceRef": "changelog:chg-102-1",
+          "source": "changelog.status"
+        },
+        "author": {
+          "accountId": "5d1004-david",
+          "attributionValid": true,
+          "displayName": "David Okafor",
+          "evidenceRef": "FIN-102:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1003-clara",
+          "attributionValid": true,
+          "deployedAt": "2026-01-20T10:45:00.000Z",
+          "displayName": "Clara Morales",
+          "environment": "production",
+          "evidenceRef": "changelog:chg-102-2",
+          "source": "changelog.status"
+        }
+      },
+      "complianceStatus": "COMPLIANT",
+      "createdAt": "2026-01-18T09:00:00.000Z",
+      "currentStatus": "Deployed to Production",
+      "evidenceRefs": [
+        "FIN-102:fields.assignee",
+        "changelog:chg-102-1",
+        "changelog:chg-102-2"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "NONE",
+      "isDeployed": true,
+      "issueKey": "FIN-102",
+      "issueType": "Standard Change",
+      "projectKey": "FIN",
+      "summary": "Rotate ACH settlement bank gateway TLS certificate",
+      "threeWaySeparationProven": true,
+      "updatedAt": "2026-01-20T11:00:00.000Z",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1005-elena",
+          "approvedAt": "2026-01-22T15:00:00.000Z",
+          "attributionValid": true,
+          "displayName": "Elena Rostova",
+          "evidenceRef": "approval:apr-103:0",
+          "source": "fields.approvals"
+        },
+        "author": {
+          "accountId": "5d1005-elena",
+          "attributionValid": true,
+          "displayName": "Elena Rostova",
+          "evidenceRef": "FIN-103:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1003-clara",
+          "attributionValid": true,
+          "deployedAt": "2026-01-23T17:45:00.000Z",
+          "displayName": "Clara Morales",
+          "environment": "production",
+          "evidenceRef": "deployment:dep-103-prod",
+          "source": "issue.deployments"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-01-22T07:30:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "FIN-103:fields.assignee",
+        "approval:apr-103:0",
+        "deployment:dep-103-prod"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "CRITICAL",
+      "isDeployed": true,
+      "issueKey": "FIN-103",
+      "issueType": "Normal Change",
+      "projectKey": "FIN",
+      "summary": "Adjust daily wire transfer velocity threshold for treasury desk",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-01-23T18:00:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "SELF_APPROVAL",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.8.32",
+            "SOX-ITGC-CM02"
+          ],
+          "detail": "Author Elena Rostova (5d1005-elena) approved their own change.",
+          "evidenceRefs": [
+            "FIN-103:fields.assignee",
+            "approval:apr-103:0"
+          ],
+          "ruleId": "SOD-001",
+          "severity": "CRITICAL",
+          "title": "Author Self-Approved Change"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1002-ben",
+          "approvedAt": "2026-02-01T16:00:00.000Z",
+          "attributionValid": true,
+          "displayName": "Ben Patel",
+          "evidenceRef": "changelog:chg-104-1",
+          "source": "changelog.status"
+        },
+        "author": {
+          "accountId": "5d1001-alice",
+          "attributionValid": true,
+          "displayName": "Alice Chen",
+          "evidenceRef": "FIN-104:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1001-alice",
+          "attributionValid": true,
+          "deployedAt": "2026-02-02T14:10:00.000Z",
+          "displayName": "Alice Chen",
+          "environment": "production",
+          "evidenceRef": "changelog:chg-104-2",
+          "source": "changelog.status"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-02-01T10:00:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "FIN-104:fields.assignee",
+        "changelog:chg-104-1",
+        "changelog:chg-104-2"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "CRITICAL",
+      "isDeployed": true,
+      "issueKey": "FIN-104",
+      "issueType": "Normal Change",
+      "projectKey": "FIN",
+      "summary": "Patch reconciliation batch job deadlock timeout",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-02-02T14:20:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "SELF_DEPLOYMENT",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.5.3",
+            "SOX-ITGC-CM03"
+          ],
+          "detail": "Author Alice Chen (5d1001-alice) deployed their own change to production.",
+          "evidenceRefs": [
+            "FIN-104:fields.assignee",
+            "changelog:chg-104-2"
+          ],
+          "ruleId": "SOD-002",
+          "severity": "CRITICAL",
+          "title": "Author Self-Deployed Change to Production"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1006-farah",
+          "approvedAt": "2026-02-05T17:00:00.000Z",
+          "attributionValid": true,
+          "displayName": "Farah Al-Mansoor",
+          "evidenceRef": "changelog:chg-105-1",
+          "source": "changelog.status"
+        },
+        "author": {
+          "accountId": "5d1004-david",
+          "attributionValid": true,
+          "displayName": "David Okafor",
+          "evidenceRef": "FIN-105:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1006-farah",
+          "attributionValid": true,
+          "deployedAt": "2026-02-06T11:40:00.000Z",
+          "displayName": "Farah Al-Mansoor",
+          "environment": "production",
+          "evidenceRef": "changelog:chg-105-2",
+          "source": "changelog.status"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-02-05T08:00:00.000Z",
+      "currentStatus": "Released",
+      "evidenceRefs": [
+        "FIN-105:fields.assignee",
+        "changelog:chg-105-1",
+        "changelog:chg-105-2"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "HIGH",
+      "isDeployed": true,
+      "issueKey": "FIN-105",
+      "issueType": "Normal Change",
+      "projectKey": "FIN",
+      "summary": "Enable automated VAT ledger export for EMEA entities",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-02-06T12:00:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "APPROVER_DEPLOYER_OVERLAP",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.5.3",
+            "SOX-ITGC-CM03"
+          ],
+          "detail": "Approver Farah Al-Mansoor (5d1006-farah) also executed the production deployment.",
+          "evidenceRefs": [
+            "changelog:chg-105-1",
+            "changelog:chg-105-2"
+          ],
+          "ruleId": "SOD-003",
+          "severity": "HIGH",
+          "title": "Approver Also Executed Production Deployment"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1007-gavin",
+          "approvedAt": "2026-02-14T21:20:00.000Z",
+          "attributionValid": true,
+          "displayName": "Gavin Brooks",
+          "evidenceRef": "changelog:chg-106-1",
+          "source": "changelog.status"
+        },
+        "author": {
+          "accountId": "5d1007-gavin",
+          "attributionValid": true,
+          "displayName": "Gavin Brooks",
+          "evidenceRef": "FIN-106:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1007-gavin",
+          "attributionValid": true,
+          "deployedAt": "2026-02-14T21:55:00.000Z",
+          "displayName": "Gavin Brooks",
+          "environment": "production",
+          "evidenceRef": "changelog:chg-106-2",
+          "source": "changelog.status"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-02-14T21:00:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "FIN-106:fields.assignee",
+        "changelog:chg-106-1",
+        "changelog:chg-106-2"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "CRITICAL",
+      "isDeployed": true,
+      "issueKey": "FIN-106",
+      "issueType": "Emergency Change",
+      "projectKey": "FIN",
+      "summary": "Hotfix general ledger posting rules during month-end close",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-02-14T22:10:00.000Z",
+      "violationCount": 3,
+      "violations": [
+        {
+          "code": "SELF_APPROVAL",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.8.32",
+            "SOX-ITGC-CM02"
+          ],
+          "detail": "Author Gavin Brooks (5d1007-gavin) approved their own change.",
+          "evidenceRefs": [
+            "FIN-106:fields.assignee",
+            "changelog:chg-106-1"
+          ],
+          "ruleId": "SOD-001",
+          "severity": "CRITICAL",
+          "title": "Author Self-Approved Change"
+        },
+        {
+          "code": "SELF_DEPLOYMENT",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.5.3",
+            "SOX-ITGC-CM03"
+          ],
+          "detail": "Author Gavin Brooks (5d1007-gavin) deployed their own change to production.",
+          "evidenceRefs": [
+            "FIN-106:fields.assignee",
+            "changelog:chg-106-2"
+          ],
+          "ruleId": "SOD-002",
+          "severity": "CRITICAL",
+          "title": "Author Self-Deployed Change to Production"
+        },
+        {
+          "code": "APPROVER_DEPLOYER_OVERLAP",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.5.3",
+            "SOX-ITGC-CM03"
+          ],
+          "detail": "Approver Gavin Brooks (5d1007-gavin) also executed the production deployment.",
+          "evidenceRefs": [
+            "changelog:chg-106-1",
+            "changelog:chg-106-2"
+          ],
+          "ruleId": "SOD-003",
+          "severity": "HIGH",
+          "title": "Approver Also Executed Production Deployment"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": null,
+        "author": {
+          "accountId": "5d1005-elena",
+          "attributionValid": true,
+          "displayName": "Elena Rostova",
+          "evidenceRef": "FIN-107:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1003-clara",
+          "attributionValid": true,
+          "deployedAt": "2026-02-20T03:40:00.000Z",
+          "displayName": "Clara Morales",
+          "environment": "production",
+          "evidenceRef": "deployment:dep-107-prod",
+          "source": "issue.deployments"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-02-20T03:00:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "FIN-107:fields.assignee",
+        "deployment:dep-107-prod"
+      ],
+      "hasApproval": false,
+      "highestSeverity": "CRITICAL",
+      "isDeployed": true,
+      "issueKey": "FIN-107",
+      "issueType": "Emergency Change",
+      "projectKey": "FIN",
+      "summary": "Bypass queue circuit breaker for delayed SWIFT confirmations",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-02-20T03:45:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "MISSING_APPROVAL",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.8.32",
+            "SOX-ITGC-CM01"
+          ],
+          "detail": "Change was deployed to production (2026-02-20T03:40:00.000Z) with zero recorded approval evidence.",
+          "evidenceRefs": [
+            "deployment:dep-107-prod"
+          ],
+          "ruleId": "SOD-004",
+          "severity": "CRITICAL",
+          "title": "Production Deployment Without Recorded Approval"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1002-ben",
+          "approvedAt": "2026-02-25T12:15:00.000Z",
+          "attributionValid": true,
+          "displayName": "Ben Patel",
+          "evidenceRef": "approval:apr-108:0",
+          "source": "fields.approvals"
+        },
+        "author": {
+          "accountId": "5d1001-alice",
+          "attributionValid": true,
+          "displayName": "Alice Chen",
+          "evidenceRef": "FIN-108:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1003-clara",
+          "attributionValid": true,
+          "deployedAt": "2026-02-25T09:15:00.000Z",
+          "displayName": "Clara Morales",
+          "environment": "production",
+          "evidenceRef": "deployment:dep-108-prod",
+          "source": "issue.deployments"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-02-25T08:30:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "FIN-108:fields.assignee",
+        "approval:apr-108:0",
+        "deployment:dep-108-prod"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "CRITICAL",
+      "isDeployed": true,
+      "issueKey": "FIN-108",
+      "issueType": "Emergency Change",
+      "projectKey": "FIN",
+      "summary": "Update database connection pool limit on ledger writer",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-02-25T13:00:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "DEPLOYED_BEFORE_APPROVAL",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.8.32",
+            "SOX-ITGC-CM01"
+          ],
+          "detail": "Deployed at 2026-02-25T09:15:00.000Z, which is 180 minute(s) BEFORE approval at 2026-02-25T12:15:00.000Z.",
+          "evidenceRefs": [
+            "approval:apr-108:0",
+            "deployment:dep-108-prod"
+          ],
+          "ruleId": "SOD-005",
+          "severity": "CRITICAL",
+          "title": "Retroactive Approval Recorded After Deployment"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1002-ben",
+          "approvedAt": "2026-03-04T14:30:00.000Z",
+          "attributionValid": true,
+          "displayName": "Ben Patel",
+          "evidenceRef": "changelog:chg-109-1",
+          "source": "changelog.status"
+        },
+        "author": {
+          "accountId": "5d1004-david",
+          "attributionValid": true,
+          "displayName": "David Okafor",
+          "evidenceRef": "FIN-109:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": null
+      },
+      "complianceStatus": "NOT_DEPLOYED",
+      "createdAt": "2026-03-01T10:00:00.000Z",
+      "currentStatus": "CAB Approved",
+      "evidenceRefs": [
+        "FIN-109:fields.assignee",
+        "changelog:chg-109-1"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "NONE",
+      "isDeployed": false,
+      "issueKey": "FIN-109",
+      "issueType": "Standard Change",
+      "projectKey": "FIN",
+      "summary": "Scheduled Q2 chart-of-accounts schema migration (awaiting window)",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-03-04T15:00:00.000Z",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1006-farah",
+          "approvedAt": "2026-01-29T11:00:00.000Z",
+          "attributionValid": true,
+          "displayName": "Farah Al-Mansoor",
+          "evidenceRef": "approval:apr-201:0",
+          "source": "fields.approvals"
+        },
+        "author": {
+          "accountId": "5d1008-hana",
+          "attributionValid": true,
+          "displayName": "Hana Takahashi",
+          "evidenceRef": "PAY-201:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1009-ivan",
+          "attributionValid": true,
+          "deployedAt": "2026-01-30T15:30:00.000Z",
+          "displayName": "Ivan Petrov",
+          "environment": "production",
+          "evidenceRef": "deployment:dep-201-prod",
+          "source": "issue.deployments"
+        }
+      },
+      "complianceStatus": "COMPLIANT",
+      "createdAt": "2026-01-28T09:00:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "PAY-201:fields.assignee",
+        "approval:apr-201:0",
+        "deployment:dep-201-prod"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "NONE",
+      "isDeployed": true,
+      "issueKey": "PAY-201",
+      "issueType": "Standard Change",
+      "projectKey": "PAY",
+      "summary": "Deploy 3DS2 challenge frictionless routing rule v4",
+      "threeWaySeparationProven": true,
+      "updatedAt": "2026-01-30T16:00:00.000Z",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1006-farah",
+          "approvedAt": "2026-02-11T09:00:00.000Z",
+          "attributionValid": true,
+          "displayName": "Farah Al-Mansoor",
+          "evidenceRef": "changelog:chg-202-1",
+          "source": "changelog.status"
+        },
+        "author": {
+          "accountId": "5d1001-alice",
+          "attributionValid": true,
+          "displayName": "Alice Chen",
+          "evidenceRef": "PAY-202:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1009-ivan",
+          "attributionValid": true,
+          "deployedAt": "2026-02-12T16:45:00.000Z",
+          "displayName": "Ivan Petrov",
+          "environment": "production",
+          "evidenceRef": "changelog:chg-202-2",
+          "source": "changelog.status"
+        }
+      },
+      "complianceStatus": "COMPLIANT",
+      "createdAt": "2026-02-10T10:00:00.000Z",
+      "currentStatus": "In Production",
+      "evidenceRefs": [
+        "PAY-202:fields.assignee",
+        "changelog:chg-202-1",
+        "changelog:chg-202-2"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "NONE",
+      "isDeployed": true,
+      "issueKey": "PAY-202",
+      "issueType": "Standard Change",
+      "projectKey": "PAY",
+      "summary": "Add idempotency key validation to card refund webhook",
+      "threeWaySeparationProven": true,
+      "updatedAt": "2026-02-12T17:00:00.000Z",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1006-farah",
+          "approvedAt": "2026-03-06T16:00:00.000Z",
+          "attributionValid": true,
+          "displayName": "Farah Al-Mansoor",
+          "evidenceRef": "approval:apr-203:0",
+          "source": "fields.approvals"
+        },
+        "author": {
+          "accountId": "5d1008-hana",
+          "attributionValid": true,
+          "displayName": "Hana Takahashi",
+          "evidenceRef": "PAY-203:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": null,
+          "attributionValid": false,
+          "deployedAt": "2026-03-07T13:30:00.000Z",
+          "displayName": "Legacy CI Webhook",
+          "environment": "production",
+          "evidenceRef": "deployment:dep-203-prod",
+          "source": "issue.deployments"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-03-06T08:00:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "PAY-203:fields.assignee",
+        "approval:apr-203:0",
+        "deployment:dep-203-prod"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "HIGH",
+      "isDeployed": true,
+      "issueKey": "PAY-203",
+      "issueType": "Normal Change",
+      "projectKey": "PAY",
+      "summary": "Roll out BIN table update via legacy unattributed deploy bot",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-03-07T14:00:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "MISSING_ACTOR_ATTRIBUTION",
+          "controls": [
+            "SOC2-CC6.1",
+            "ISO27001-A.8.15",
+            "SOX-ITGC-CM04"
+          ],
+          "detail": "Unverifiable or missing Atlassian accountId for role(s): deployer.",
+          "evidenceRefs": [
+            "deployment:dep-203-prod"
+          ],
+          "ruleId": "SOD-006",
+          "severity": "HIGH",
+          "title": "Missing or Unverifiable Actor Identity"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": null,
+          "approvedAt": "2026-03-10T15:00:00.000Z",
+          "attributionValid": false,
+          "displayName": "Deleted Account",
+          "evidenceRef": "approval:apr-204:0",
+          "source": "fields.approvals"
+        },
+        "author": {
+          "accountId": "5d1005-elena",
+          "attributionValid": true,
+          "displayName": "Elena Rostova",
+          "evidenceRef": "PAY-204:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": {
+          "accountId": "5d1009-ivan",
+          "attributionValid": true,
+          "deployedAt": "2026-03-11T15:20:00.000Z",
+          "displayName": "Ivan Petrov",
+          "environment": "production",
+          "evidenceRef": "deployment:dep-204-prod",
+          "source": "issue.deployments"
+        }
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-03-10T08:00:00.000Z",
+      "currentStatus": "Deployed",
+      "evidenceRefs": [
+        "PAY-204:fields.assignee",
+        "approval:apr-204:0",
+        "deployment:dep-204-prod"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "HIGH",
+      "isDeployed": true,
+      "issueKey": "PAY-204",
+      "issueType": "Normal Change",
+      "projectKey": "PAY",
+      "summary": "Modify fraud scoring webhook timeout to 4500ms",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-03-11T16:00:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "MISSING_ACTOR_ATTRIBUTION",
+          "controls": [
+            "SOC2-CC6.1",
+            "ISO27001-A.8.15",
+            "SOX-ITGC-CM04"
+          ],
+          "detail": "Unverifiable or missing Atlassian accountId for role(s): approver.",
+          "evidenceRefs": [
+            "approval:apr-204:0"
+          ],
+          "ruleId": "SOD-006",
+          "severity": "HIGH",
+          "title": "Missing or Unverifiable Actor Identity"
+        }
+      ]
+    },
+    {
+      "actors": {
+        "approver": {
+          "accountId": "5d1007-gavin",
+          "approvedAt": "2026-03-16T10:15:00.000Z",
+          "attributionValid": true,
+          "displayName": "Gavin Brooks",
+          "evidenceRef": "changelog:chg-205-1",
+          "source": "changelog.status"
+        },
+        "author": {
+          "accountId": "5d1007-gavin",
+          "attributionValid": true,
+          "displayName": "Gavin Brooks",
+          "evidenceRef": "PAY-205:fields.assignee",
+          "source": "fields.assignee"
+        },
+        "deployer": null
+      },
+      "complianceStatus": "NON_COMPLIANT",
+      "createdAt": "2026-03-15T09:00:00.000Z",
+      "currentStatus": "Approved",
+      "evidenceRefs": [
+        "PAY-205:fields.assignee",
+        "changelog:chg-205-1"
+      ],
+      "hasApproval": true,
+      "highestSeverity": "CRITICAL",
+      "isDeployed": false,
+      "issueKey": "PAY-205",
+      "issueType": "Normal Change",
+      "projectKey": "PAY",
+      "summary": "Pre-release self-approval test on SEPA instant payout adapter",
+      "threeWaySeparationProven": false,
+      "updatedAt": "2026-03-16T10:30:00.000Z",
+      "violationCount": 1,
+      "violations": [
+        {
+          "code": "SELF_APPROVAL",
+          "controls": [
+            "SOC2-CC8.1",
+            "ISO27001-A.8.32",
+            "SOX-ITGC-CM02"
+          ],
+          "detail": "Author Gavin Brooks (5d1007-gavin) approved their own change.",
+          "evidenceRefs": [
+            "PAY-205:fields.assignee",
+            "changelog:chg-205-1"
+          ],
+          "ruleId": "SOD-001",
+          "severity": "CRITICAL",
+          "title": "Author Self-Approved Change"
+        }
+      ]
+    }
+  ],
+  "generator": "ForgeAudit",
+  "ruleCatalog": {
+    "SOD-001": {
+      "code": "SELF_APPROVAL",
+      "controls": [
+        "SOC2-CC8.1",
+        "ISO27001-A.8.32",
+        "SOX-ITGC-CM02"
+      ],
+      "description": "The change author/implementer approved their own change ticket.",
+      "ruleId": "SOD-001",
+      "severity": "CRITICAL",
+      "title": "Author Self-Approved Change"
+    },
+    "SOD-002": {
+      "code": "SELF_DEPLOYMENT",
+      "controls": [
+        "SOC2-CC8.1",
+        "ISO27001-A.5.3",
+        "SOX-ITGC-CM03"
+      ],
+      "description": "The change author/implementer deployed their own change to production.",
+      "ruleId": "SOD-002",
+      "severity": "CRITICAL",
+      "title": "Author Self-Deployed Change to Production"
+    },
+    "SOD-003": {
+      "code": "APPROVER_DEPLOYER_OVERLAP",
+      "controls": [
+        "SOC2-CC8.1",
+        "ISO27001-A.5.3",
+        "SOX-ITGC-CM03"
+      ],
+      "description": "The same actor both approved and deployed the change, violating strict 3-way SoD.",
+      "ruleId": "SOD-003",
+      "severity": "HIGH",
+      "title": "Approver Also Executed Production Deployment"
+    },
+    "SOD-004": {
+      "code": "MISSING_APPROVAL",
+      "controls": [
+        "SOC2-CC8.1",
+        "ISO27001-A.8.32",
+        "SOX-ITGC-CM01"
+      ],
+      "description": "The change reached production deployment without any recorded approval evidence.",
+      "ruleId": "SOD-004",
+      "severity": "CRITICAL",
+      "title": "Production Deployment Without Recorded Approval"
+    },
+    "SOD-005": {
+      "code": "DEPLOYED_BEFORE_APPROVAL",
+      "controls": [
+        "SOC2-CC8.1",
+        "ISO27001-A.8.32",
+        "SOX-ITGC-CM01"
+      ],
+      "description": "Production deployment timestamp precedes the recorded approval timestamp.",
+      "ruleId": "SOD-005",
+      "severity": "CRITICAL",
+      "title": "Retroactive Approval Recorded After Deployment"
+    },
+    "SOD-006": {
+      "code": "MISSING_ACTOR_ATTRIBUTION",
+      "controls": [
+        "SOC2-CC6.1",
+        "ISO27001-A.8.15",
+        "SOX-ITGC-CM04"
+      ],
+      "description": "A required change-control actor (author, approver, or deployer) lacks a verifiable Atlassian accountId.",
+      "ruleId": "SOD-006",
+      "severity": "HIGH",
+      "title": "Missing or Unverifiable Actor Identity"
+    }
+  },
+  "scan": {
+    "chunkSize": 4,
+    "completedAt": "2026-04-01T00:00:00.000Z",
+    "fromDate": "2026-01-01",
+    "jql": "project in (FIN, PAY) AND updated >= \"2026-01-01\" AND updated <= \"2026-03-31\" ORDER BY key ASC",
+    "processedChunks": 4,
+    "projectKeys": [
+      "FIN",
+      "PAY"
+    ],
+    "retryDuplicatesSkipped": 0,
+    "scanId": "scan-fin-pay-2026-01-01-2026-03-31",
+    "startedAt": "2026-04-01T00:00:00.000Z",
+    "status": "COMPLETED",
+    "toDate": "2026-03-31"
+  },
+  "schemaVersion": "1.0.0",
+  "summary": {
+    "compliantDeployedCount": 4,
+    "countsByRule": {
+      "SOD-001": 3,
+      "SOD-002": 2,
+      "SOD-003": 2,
+      "SOD-004": 1,
+      "SOD-005": 1,
+      "SOD-006": 2
+    },
+    "countsBySeverity": {
+      "CRITICAL": 7,
+      "HIGH": 4,
+      "LOW": 0,
+      "MEDIUM": 0
+    },
+    "deployedChangesCount": 12,
+    "deployedComplianceRatePct": 33.33,
+    "nonCompliantCount": 9,
+    "notDeployedCleanCount": 1,
+    "topOffendingActors": [
+      {
+        "accountId": "5d1007-gavin",
+        "displayName": "Gavin Brooks",
+        "issueKeys": [
+          "FIN-106",
+          "PAY-205"
+        ],
+        "violationCount": 4
+      },
+      {
+        "accountId": "5d1003-clara",
+        "displayName": "Clara Morales",
+        "issueKeys": [
+          "FIN-107",
+          "FIN-108"
+        ],
+        "violationCount": 2
+      },
+      {
+        "accountId": "5d1001-alice",
+        "displayName": "Alice Chen",
+        "issueKeys": [
+          "FIN-104"
+        ],
+        "violationCount": 1
+      },
+      {
+        "accountId": "5d1005-elena",
+        "displayName": "Elena Rostova",
+        "issueKeys": [
+          "FIN-103"
+        ],
+        "violationCount": 1
+      },
+      {
+        "accountId": "5d1006-farah",
+        "displayName": "Farah Al-Mansoor",
+        "issueKeys": [
+          "FIN-105"
+        ],
+        "violationCount": 1
+      }
+    ],
+    "totalIssuesScanned": 14,
+    "totalViolations": 11
+  }
+}

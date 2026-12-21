@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
+  <title>ForgeAudit SoD Evidence Report — forgeaudit-scan-fin-pay-2026-01-01-2026-03-31</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f4c81;
+      --pass-bg: #dcfce7;
+      --pass-fg: #166534;
+      --fail-bg: #fee2e2;
+      --fail-fg: #991b1b;
+      --high-bg: #ffedd5;
+      --high-fg: #9a3412;
+      --neutral-bg: #e2e8f0;
+      --neutral-fg: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    header p { margin: 0; opacity: 0.92; font-size: 13px; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      opacity: 0.95;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 26px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section h2 { margin: 0 0 14px 0; font-size: 17px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--text); }
+    td.num, th.num { text-align: right; }
+    td.center, th.center { text-align: center; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-fg); }
+    .badge-neutral { background: var(--neutral-bg); color: var(--neutral-fg); }
+    .sev {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .sev-critical { background: var(--fail-bg); color: var(--fail-fg); }
+    .sev-high { background: var(--high-bg); color: var(--high-fg); }
+    .sev-low { background: var(--neutral-bg); color: var(--neutral-fg); }
+    .v-item { margin-bottom: 4px; }
+    .exception-card {
+      border: 1px solid #fecaca;
+      background: #fff7f7;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .exception-card h3 { margin: 0 0 8px 0; font-size: 14px; }
+    .exception-card ul { margin: 0; padding-left: 18px; }
+    .exception-card li { margin-bottom: 6px; }
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px 0;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      header { background: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section, .kpi { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ForgeAudit Segregation-of-Duties (SoD) Evidence Report</h1>
+      <p>Native Atlassian Forge Zero-Egress Change-Management Audit — Proving Author != Approver != Deployer</p>
+      <div class="meta-strip">
+        <span><strong>Bundle ID:</strong> forgeaudit-scan-fin-pay-2026-01-01-2026-03-31</span>
+        <span><strong>Generated (UTC):</strong> 2026-04-01T00:00:00.000Z</span>
+        <span><strong>Projects:</strong> FIN, PAY</span>
+        <span><strong>Window:</strong> 2026-01-01 to 2026-03-31</span>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Changes Scanned</div>
+        <div class="value">14</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Deployed Changes</div>
+        <div class="value">12</div>
+      </div>
+      <div class="kpi">
+        <div class="label">3-Way SoD Proven</div>
+        <div class="value">4</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Non-Compliant Tickets</div>
+        <div class="value">9</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Deployed Compliance</div>
+        <div class="value">33.33%</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total Violations</div>
+        <div class="value">11</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>1. Control Framework Breakdown (SOC 2 CC8.1 / ISO 27001 A.8.32 / SOX ITGC)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Rule ID</th>
+            <th>Code</th>
+            <th>Severity</th>
+            <th>Mapped Controls</th>
+            <th class="num">Violations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><code>SOD-001</code></td>
+        <td><code>SELF_APPROVAL</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td>SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM02</td>
+        <td class="num"><strong>3</strong></td>
+      </tr>
+<tr>
+        <td><code>SOD-002</code></td>
+        <td><code>SELF_DEPLOYMENT</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td>SOC2-CC8.1, ISO27001-A.5.3, SOX-ITGC-CM03</td>
+        <td class="num"><strong>2</strong></td>
+      </tr>
+<tr>
+        <td><code>SOD-003</code></td>
+        <td><code>APPROVER_DEPLOYER_OVERLAP</code></td>
+        <td><span class="sev sev-high">HIGH</span></td>
+        <td>SOC2-CC8.1, ISO27001-A.5.3, SOX-ITGC-CM03</td>
+        <td class="num"><strong>2</strong></td>
+      </tr>
+<tr>
+        <td><code>SOD-004</code></td>
+        <td><code>MISSING_APPROVAL</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td>SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM01</td>
+        <td class="num"><strong>1</strong></td>
+      </tr>
+<tr>
+        <td><code>SOD-005</code></td>
+        <td><code>DEPLOYED_BEFORE_APPROVAL</code></td>
+        <td><span class="sev sev-critical">CRITICAL</span></td>
+        <td>SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM01</td>
+        <td class="num"><strong>1</strong></td>
+      </tr>
+<tr>
+        <td><code>SOD-006</code></td>
+        <td><code>MISSING_ACTOR_ATTRIBUTION</code></td>
+        <td><span class="sev sev-high">HIGH</span></td>
+        <td>SOC2-CC6.1, ISO27001-A.8.15, SOX-ITGC-CM04</td>
+        <td class="num"><strong>2</strong></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>2. Change-Control Audit Register</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Status</th>
+            <th class="center">3-Way SoD</th>
+            <th>Author</th>
+            <th>Approver</th>
+            <th>Deployer</th>
+            <th>Violations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><strong><code>FIN-101</code></strong><div class="sub">Upgrade ledger rounding precision, &quot;ISO-4217&quot; FX tables</div></td>
+        <td><span class="badge badge-pass">COMPLIANT</span></td>
+        <td class="center">YES</td>
+        <td>Alice Chen (5d1001-alice)</td>
+        <td>Ben Patel (5d1002-ben)<div class="sub">2026-01-11T14:20:00.000Z</div></td>
+        <td>Clara Morales (5d1003-clara)<div class="sub">2026-01-12T16:00:00.000Z</div></td>
+        <td><span class="muted">None</span></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-102</code></strong><div class="sub">Rotate ACH settlement bank gateway TLS certificate</div></td>
+        <td><span class="badge badge-pass">COMPLIANT</span></td>
+        <td class="center">YES</td>
+        <td>David Okafor (5d1004-david)</td>
+        <td>Ben Patel (5d1002-ben)<div class="sub">2026-01-19T10:15:00.000Z</div></td>
+        <td>Clara Morales (5d1003-clara)<div class="sub">2026-01-20T10:45:00.000Z</div></td>
+        <td><span class="muted">None</span></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-103</code></strong><div class="sub">Adjust daily wire transfer velocity threshold for treasury desk</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Elena Rostova (5d1005-elena)</td>
+        <td>Elena Rostova (5d1005-elena)<div class="sub">2026-01-22T15:00:00.000Z</div></td>
+        <td>Clara Morales (5d1003-clara)<div class="sub">2026-01-23T17:45:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-critical">SOD-001</span> SELF_APPROVAL</div></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-104</code></strong><div class="sub">Patch reconciliation batch job deadlock timeout</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Alice Chen (5d1001-alice)</td>
+        <td>Ben Patel (5d1002-ben)<div class="sub">2026-02-01T16:00:00.000Z</div></td>
+        <td>Alice Chen (5d1001-alice)<div class="sub">2026-02-02T14:10:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-critical">SOD-002</span> SELF_DEPLOYMENT</div></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-105</code></strong><div class="sub">Enable automated VAT ledger export for EMEA entities</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>David Okafor (5d1004-david)</td>
+        <td>Farah Al-Mansoor (5d1006-farah)<div class="sub">2026-02-05T17:00:00.000Z</div></td>
+        <td>Farah Al-Mansoor (5d1006-farah)<div class="sub">2026-02-06T11:40:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-high">SOD-003</span> APPROVER_DEPLOYER_OVERLAP</div></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-106</code></strong><div class="sub">Hotfix general ledger posting rules during month-end close</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Gavin Brooks (5d1007-gavin)</td>
+        <td>Gavin Brooks (5d1007-gavin)<div class="sub">2026-02-14T21:20:00.000Z</div></td>
+        <td>Gavin Brooks (5d1007-gavin)<div class="sub">2026-02-14T21:55:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-critical">SOD-001</span> SELF_APPROVAL</div><div class="v-item"><span class="sev sev-critical">SOD-002</span> SELF_DEPLOYMENT</div><div class="v-item"><span class="sev sev-high">SOD-003</span> APPROVER_DEPLOYER_OVERLAP</div></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-107</code></strong><div class="sub">Bypass queue circuit breaker for delayed SWIFT confirmations</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Elena Rostova (5d1005-elena)</td>
+        <td>—<div class="sub"></div></td>
+        <td>Clara Morales (5d1003-clara)<div class="sub">2026-02-20T03:40:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-critical">SOD-004</span> MISSING_APPROVAL</div></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-108</code></strong><div class="sub">Update database connection pool limit on ledger writer</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Alice Chen (5d1001-alice)</td>
+        <td>Ben Patel (5d1002-ben)<div class="sub">2026-02-25T12:15:00.000Z</div></td>
+        <td>Clara Morales (5d1003-clara)<div class="sub">2026-02-25T09:15:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-critical">SOD-005</span> DEPLOYED_BEFORE_APPROVAL</div></td>
+      </tr>
+<tr>
+        <td><strong><code>FIN-109</code></strong><div class="sub">Scheduled Q2 chart-of-accounts schema migration (awaiting window)</div></td>
+        <td><span class="badge badge-neutral">NOT_DEPLOYED</span></td>
+        <td class="center">NO</td>
+        <td>David Okafor (5d1004-david)</td>
+        <td>Ben Patel (5d1002-ben)<div class="sub">2026-03-04T14:30:00.000Z</div></td>
+        <td>—<div class="sub"></div></td>
+        <td><span class="muted">None</span></td>
+      </tr>
+<tr>
+        <td><strong><code>PAY-201</code></strong><div class="sub">Deploy 3DS2 challenge frictionless routing rule v4</div></td>
+        <td><span class="badge badge-pass">COMPLIANT</span></td>
+        <td class="center">YES</td>
+        <td>Hana Takahashi (5d1008-hana)</td>
+        <td>Farah Al-Mansoor (5d1006-farah)<div class="sub">2026-01-29T11:00:00.000Z</div></td>
+        <td>Ivan Petrov (5d1009-ivan)<div class="sub">2026-01-30T15:30:00.000Z</div></td>
+        <td><span class="muted">None</span></td>
+      </tr>
+<tr>
+        <td><strong><code>PAY-202</code></strong><div class="sub">Add idempotency key validation to card refund webhook</div></td>
+        <td><span class="badge badge-pass">COMPLIANT</span></td>
+        <td class="center">YES</td>
+        <td>Alice Chen (5d1001-alice)</td>
+        <td>Farah Al-Mansoor (5d1006-farah)<div class="sub">2026-02-11T09:00:00.000Z</div></td>
+        <td>Ivan Petrov (5d1009-ivan)<div class="sub">2026-02-12T16:45:00.000Z</div></td>
+        <td><span class="muted">None</span></td>
+      </tr>
+<tr>
+        <td><strong><code>PAY-203</code></strong><div class="sub">Roll out BIN table update via legacy unattributed deploy bot</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Hana Takahashi (5d1008-hana)</td>
+        <td>Farah Al-Mansoor (5d1006-farah)<div class="sub">2026-03-06T16:00:00.000Z</div></td>
+        <td>Legacy CI Webhook (missing-id)<div class="sub">2026-03-07T13:30:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-high">SOD-006</span> MISSING_ACTOR_ATTRIBUTION</div></td>
+      </tr>
+<tr>
+        <td><strong><code>PAY-204</code></strong><div class="sub">Modify fraud scoring webhook timeout to 4500ms</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Elena Rostova (5d1005-elena)</td>
+        <td>Deleted Account (missing-id)<div class="sub">2026-03-10T15:00:00.000Z</div></td>
+        <td>Ivan Petrov (5d1009-ivan)<div class="sub">2026-03-11T15:20:00.000Z</div></td>
+        <td><div class="v-item"><span class="sev sev-high">SOD-006</span> MISSING_ACTOR_ATTRIBUTION</div></td>
+      </tr>
+<tr>
+        <td><strong><code>PAY-205</code></strong><div class="sub">Pre-release self-approval test on SEPA instant payout adapter</div></td>
+        <td><span class="badge badge-fail">NON_COMPLIANT</span></td>
+        <td class="center">NO</td>
+        <td>Gavin Brooks (5d1007-gavin)</td>
+        <td>Gavin Brooks (5d1007-gavin)<div class="sub">2026-03-16T10:15:00.000Z</div></td>
+        <td>—<div class="sub"></div></td>
+        <td><div class="v-item"><span class="sev sev-critical">SOD-001</span> SELF_APPROVAL</div></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>3. Exception &amp; Violation Details</h2>
+      <div class="exception-card">
+        <h3><code>FIN-103</code> — Adjust daily wire transfer velocity threshold for treasury desk</h3>
+        <ul><li>
+            <span class="sev sev-critical">CRITICAL</span>
+            <strong><code>SOD-001</code> SELF_APPROVAL</strong>: Author Elena Rostova (5d1005-elena) approved their own change.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM02 | Evidence: <code>FIN-103:fields.assignee, approval:apr-103:0</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>FIN-104</code> — Patch reconciliation batch job deadlock timeout</h3>
+        <ul><li>
+            <span class="sev sev-critical">CRITICAL</span>
+            <strong><code>SOD-002</code> SELF_DEPLOYMENT</strong>: Author Alice Chen (5d1001-alice) deployed their own change to production.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.5.3, SOX-ITGC-CM03 | Evidence: <code>FIN-104:fields.assignee, changelog:chg-104-2</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>FIN-105</code> — Enable automated VAT ledger export for EMEA entities</h3>
+        <ul><li>
+            <span class="sev sev-high">HIGH</span>
+            <strong><code>SOD-003</code> APPROVER_DEPLOYER_OVERLAP</strong>: Approver Farah Al-Mansoor (5d1006-farah) also executed the production deployment.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.5.3, SOX-ITGC-CM03 | Evidence: <code>changelog:chg-105-1, changelog:chg-105-2</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>FIN-106</code> — Hotfix general ledger posting rules during month-end close</h3>
+        <ul><li>
+            <span class="sev sev-critical">CRITICAL</span>
+            <strong><code>SOD-001</code> SELF_APPROVAL</strong>: Author Gavin Brooks (5d1007-gavin) approved their own change.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM02 | Evidence: <code>FIN-106:fields.assignee, changelog:chg-106-1</code></div>
+          </li>
+<li>
+            <span class="sev sev-critical">CRITICAL</span>
+            <strong><code>SOD-002</code> SELF_DEPLOYMENT</strong>: Author Gavin Brooks (5d1007-gavin) deployed their own change to production.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.5.3, SOX-ITGC-CM03 | Evidence: <code>FIN-106:fields.assignee, changelog:chg-106-2</code></div>
+          </li>
+<li>
+            <span class="sev sev-high">HIGH</span>
+            <strong><code>SOD-003</code> APPROVER_DEPLOYER_OVERLAP</strong>: Approver Gavin Brooks (5d1007-gavin) also executed the production deployment.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.5.3, SOX-ITGC-CM03 | Evidence: <code>changelog:chg-106-1, changelog:chg-106-2</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>FIN-107</code> — Bypass queue circuit breaker for delayed SWIFT confirmations</h3>
+        <ul><li>
+            <span class="sev sev-critical">CRITICAL</span>
+            <strong><code>SOD-004</code> MISSING_APPROVAL</strong>: Change was deployed to production (2026-02-20T03:40:00.000Z) with zero recorded approval evidence.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM01 | Evidence: <code>deployment:dep-107-prod</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>FIN-108</code> — Update database connection pool limit on ledger writer</h3>
+        <ul><li>
+            <span class="sev sev-critical">CRITICAL</span>
+            <strong><code>SOD-005</code> DEPLOYED_BEFORE_APPROVAL</strong>: Deployed at 2026-02-25T09:15:00.000Z, which is 180 minute(s) BEFORE approval at 2026-02-25T12:15:00.000Z.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM01 | Evidence: <code>approval:apr-108:0, deployment:dep-108-prod</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>PAY-203</code> — Roll out BIN table update via legacy unattributed deploy bot</h3>
+        <ul><li>
+            <span class="sev sev-high">HIGH</span>
+            <strong><code>SOD-006</code> MISSING_ACTOR_ATTRIBUTION</strong>: Unverifiable or missing Atlassian accountId for role(s): deployer.
+            <div class="sub">Controls: SOC2-CC6.1, ISO27001-A.8.15, SOX-ITGC-CM04 | Evidence: <code>deployment:dep-203-prod</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>PAY-204</code> — Modify fraud scoring webhook timeout to 4500ms</h3>
+        <ul><li>
+            <span class="sev sev-high">HIGH</span>
+            <strong><code>SOD-006</code> MISSING_ACTOR_ATTRIBUTION</strong>: Unverifiable or missing Atlassian accountId for role(s): approver.
+            <div class="sub">Controls: SOC2-CC6.1, ISO27001-A.8.15, SOX-ITGC-CM04 | Evidence: <code>approval:apr-204:0</code></div>
+          </li></ul>
+      </div>
+<div class="exception-card">
+        <h3><code>PAY-205</code> — Pre-release self-approval test on SEPA instant payout adapter</h3>
+        <ul><li>
+            <span class="sev sev-critical">CRITICAL</span>
+            <strong><code>SOD-001</code> SELF_APPROVAL</strong>: Author Gavin Brooks (5d1007-gavin) approved their own change.
+            <div class="sub">Controls: SOC2-CC8.1, ISO27001-A.8.32, SOX-ITGC-CM02 | Evidence: <code>PAY-205:fields.assignee, changelog:chg-205-1</code></div>
+          </li></ul>
+      </div>
+    </div>
+
+    <footer>
+      Generated offline by ForgeAudit v0.1.0 | Zero external scripts or CDNs | Verify SHA-256 hashes against <code>evidence-manifest.json</code>.
+    </footer>
+  </div>
+</body>
+</html>
