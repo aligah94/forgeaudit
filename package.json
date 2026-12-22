@@ -27,25 +27,11 @@
     "forge:lint": "forge lint",
     "forge:deploy": "forge deploy"
   },
-  "peerDependencies": {
-    "@forge/api": "^5.0.0",
-    "@forge/events": "^2.0.0",
-    "@forge/resolver": "^1.6.0",
-    "@forge/storage": "^1.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@forge/api": {
-      "optional": true
-    },
-    "@forge/events": {
-      "optional": true
-    },
-    "@forge/resolver": {
-      "optional": true
-    },
-    "@forge/storage": {
-      "optional": true
-    }
+  "dependencies": {
+    "@forge/api": "^5.3.0",
+    "@forge/events": "^2.1.7",
+    "@forge/resolver": "^1.8.0",
+    "@forge/storage": "^1.8.1"
   },
   "keywords": [
     "atlassian-forge",
@@ -57,5 +43,8 @@
     "audit-evidence",
     "zero-egress"
   ],
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@forge/cli": "^16.2.0"
+  }
 }
